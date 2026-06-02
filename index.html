@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AnyMemo — Draw on anything you read.</title>
+<meta name="description" content="A macOS overlay for focused reading. One hotkey drops a laser pointer, pen, and sticky notes over any app — then clears away, leaving nothing behind. No permissions required." />
+<meta name="theme-color" content="#14100f" />
+<meta property="og:title" content="AnyMemo — Draw on anything you read." />
+<meta property="og:description" content="One hotkey, anywhere: laser pointer, pen, and notes over any window. Toggle off and your screen is untouched. No permissions required." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #14100f;
+    --ink: #f3ece6;
+    --muted: #a4978d;
+    --faint: #8a7d72;
+    --line: #2b2320;
+    --accent: 42, 92%, 62%;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hanken Grotesk", sans-serif; font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .ambient {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 78% 6%, hsla(42, 80%, 45%, .20), transparent 70%),
+      radial-gradient(50% 50% at 8% 100%, hsla(8, 60%, 40%, .14), transparent 70%);
+    animation: breathe 11s ease-in-out infinite;
+  }
+  .grain {
+    position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @keyframes breathe { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+  .wrap { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 26px 0; font-size: 14px;
+  }
+  .wordmark { font-weight: 600; letter-spacing: -.01em; }
+  .wordmark .dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: hsl(var(--accent)); margin-right: 7px; vertical-align: middle;
+    box-shadow: 0 0 12px hsla(var(--accent), .8); animation: breathe 4s ease-in-out infinite;
+  }
+  header nav a { color: var(--muted); text-decoration: none; margin-left: 22px; }
+  header nav a:hover { color: var(--ink); }
+
+  .hero { padding: 13vh 0 9vh; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .18em;
+    text-transform: uppercase; color: hsl(var(--accent)); margin: 0 0 22px;
+    opacity: 0; animation: rise .9s .05s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  h1 {
+    font-family: "Fraunces", serif; font-weight: 500; font-optical-sizing: auto;
+    font-size: clamp(44px, 9vw, 92px); line-height: .98; letter-spacing: -.025em;
+    margin: 0 0 28px; max-width: 14ch;
+    opacity: 0; animation: rise 1s .12s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .lede {
+    font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 50ch; margin: 0 0 38px;
+    opacity: 0; animation: rise 1s .22s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+    opacity: 0; animation: rise 1s .3s cubic-bezier(.2,.7,.2,1) forwards; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; text-decoration: none;
+    font-weight: 600; border-radius: 11px; padding: 13px 22px; transition: transform .2s ease, background .2s ease;
+  }
+  .btn-primary { background: hsl(var(--accent)); color: #1a1206; box-shadow: 0 8px 30px hsla(var(--accent), .28); }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: hsl(var(--accent)); }
+  .req { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--faint); margin-left: 4px; }
+
+  .section-label {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--faint);
+    padding: 22px 0; border-top: 1px solid var(--line);
+  }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 40px; padding: 16px 0 48px; }
+  .feature h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+  .feature .k {
+    font-family: "JetBrains Mono", monospace; font-size: 11px; color: hsl(var(--accent));
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  .feature p { color: #ded3ca; margin: 6px 0 0; max-width: 44ch; }
+
+  .how { padding: 16px 0 48px; display: grid; gap: 18px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: baseline; }
+  .step .n { font-family: "JetBrains Mono", monospace; color: hsl(var(--accent)); font-size: 14px; }
+  .step b { font-weight: 600; }
+  .step span { color: var(--muted); }
+  kbd {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; background: #221c19;
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; color: var(--ink);
+  }
+
+  .download { padding: 40px 0 16px; border-top: 1px solid var(--line); }
+  .download h2 { font-family: "Fraunces", serif; font-weight: 500; font-size: clamp(28px, 5vw, 40px); margin: 8px 0 14px; }
+  .download p { color: var(--muted); max-width: 48ch; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 0 64px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    color: var(--faint); font-size: 14px;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+  @media (max-width: 620px) {
+    .features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<div class="grain"></div>
+<div class="wrap">
+  <header>
+    <span class="wordmark"><span class="dot"></span>AnyMemo</span>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <p class="eyebrow">a productivu tool · macOS</p>
+    <h1>Draw on anything you read.</h1>
+    <p class="lede">One hotkey drops a laser pointer, pen, and sticky notes over <em>any</em> window. Toggle it off and your screen is exactly as it was — nothing saved, nothing left behind. Built for the moments you need to focus and follow a line of text.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/corp-productivu/any-memo-releases/releases/download/v0.1.0/AnyMemo-0.1.0.dmg">Download for macOS — v0.1.0</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+      <span class="req">macOS 12+ · Apple Silicon &amp; Intel</span>
+    </div>
+  </section>
+
+  <div class="section-label" id="features">what it does</div>
+  <section class="features">
+    <div class="feature">
+      <span class="k">laser · L</span>
+      <h3>Laser pointer</h3>
+      <p>Press and hold to trail a glowing line that fades on its own. Guides the eye, then vanishes — no cleanup.</p>
+    </div>
+    <div class="feature">
+      <span class="k">pen · P</span>
+      <h3>Pen &amp; underline</h3>
+      <p>Draw freehand to underline or circle what matters. Six colors. Stays until you clear it.</p>
+    </div>
+    <div class="feature">
+      <span class="k">memo · M</span>
+      <h3>Sticky notes</h3>
+      <p>Drop an editable note anywhere on screen. Drag to move, type to fill, ✕ to dismiss.</p>
+    </div>
+    <div class="feature">
+      <span class="k">⌃⌥A · anywhere</span>
+      <h3>Everywhere, no setup</h3>
+      <p>A global hotkey works over any app. <b>No Accessibility or Input-Monitoring permission</b> — it only draws its own layer.</p>
+    </div>
+  </section>
+
+  <div class="section-label" id="how">how it works</div>
+  <section class="how">
+    <div class="step"><span class="n">01</span><div><b>Hit the hotkey.</b> <span>Press <kbd>⌃⌥A</kbd> from any app. A transparent overlay drops over your whole screen, across every Space and full-screen window.</span></div></div>
+    <div class="step"><span class="n">02</span><div><b>Annotate.</b> <span>Switch tools with <kbd>L</kbd> <kbd>P</kbd> <kbd>M</kbd>, pick a color with <kbd>1</kbd>–<kbd>6</kbd>, clear with <kbd>C</kbd>. A small palette floats at the top.</span></div></div>
+    <div class="step"><span class="n">03</span><div><b>Toggle off.</b> <span>Press <kbd>Esc</kbd> or the hotkey again. The overlay disappears and focus returns to whatever you were reading — untouched.</span></div></div>
+  </section>
+
+  <section class="download" id="download">
+    <p class="eyebrow">version 0.1.0</p>
+    <h2>Keep your eyes on the line.</h2>
+    <p>A notarized, Developer ID–signed <code>.dmg</code>. Drag AnyMemo to Applications, launch it, and look for the highlighter in your menu bar.</p>
+    <div class="cta-row" style="margin-top:22px">
+      <a class="btn btn-primary" href="https://github.com/corp-productivu/any-memo-releases/releases/download/v0.1.0/AnyMemo-0.1.0.dmg">Download AnyMemo 0.1.0</a>
+      <a class="btn btn-ghost" href="https://github.com/corp-productivu/any-memo-releases/releases/latest">All releases</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <span>&copy; productivu &middot; made with care</span>
+    <a href="mailto:productivu@gmail.com">productivu@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
