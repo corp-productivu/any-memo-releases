@@ -1,214 +1,162 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AnyMemo Privacy Policy — 개인정보 처리방침 · productivu</title>
-<meta name="description" content="AnyMemo collects no data, stores nothing on disk, and requires zero macOS privacy permissions." />
+<title>AnyMemo 개인정보 처리방침 · Privacy Policy — productivu</title>
+<meta name="description" content="AnyMemo collects zero data, writes zero files to disk, and requests zero macOS privacy permissions." />
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" type="image/png" href="./favicon.png" />
-<meta property="og:title" content="AnyMemo Privacy Policy — productivu" />
-<meta property="og:description" content="No data collection, no storage, and no special permissions required." />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+(function(){
+  var lang = "ko";
+  try {
+    var q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (q === "en" || q === "ko") {
+      lang = q;
+      try { localStorage.setItem("productivu_lang", lang); } catch (_) {}
+    } else {
+      var saved = "";
+      try { saved = (localStorage.getItem("productivu_lang") || "").toLowerCase(); } catch (_) {}
+      if (saved === "en" || saved === "ko") lang = saved;
+      else lang = (navigator.language || "ko").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+    }
+  } catch (_) {}
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.setAttribute("lang", lang);
+  window.__TITLES__ = {
+    ko: "AnyMemo 개인정보 처리방침 — productivu",
+    en: "AnyMemo Privacy Policy — productivu"
+  };
+  document.title = window.__TITLES__[lang];
+})();
+</script>
 <style>
   :root {
-    --bg: #FFFFFF;
-    --bg-soft: #F8FBFF;
-    --ink: #0F172A;
-    --body: #334155;
-    --muted: #64748B;
-    --line: #E2ECF7;
-    --sky: #149DFF;
-    --sky-deep: #0074D9;
-    --sky-pale: #E8F4FF;
+    --bg: #FFFFFF; --bg-subtle: #F8FAFC; --ink: #0F172A;
+    --body: #334155; --muted: #64748B; --line: #E2E8F0; --line-strong: #CBD5E1; --accent: #0066CC;
   }
+  html[data-lang="en"] [data-i18n-ko] { display: none !important; }
+  html[data-lang="ko"] [data-i18n-en] { display: none !important; }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
+    font-size: 16px; line-height: 1.68; -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
   header {
-    position: sticky;
-    top: 0;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
   }
-  .header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 64px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--ink);
-    font-weight: 800;
-    font-size: 18px;
-  }
-  .brand img { width: 30px; height: 30px; object-fit: contain; }
-  nav { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+  .brand img { width: 30px; height: 30px; border-radius: 7px; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  nav { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; }
   nav a { color: var(--body); text-decoration: none; }
-  nav a:hover { color: var(--sky-deep); }
-  .hub-pill {
-    background: var(--sky-pale);
-    color: var(--sky-deep);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-weight: 700;
-  }
-
-  main { padding: 56px 0 64px; }
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sky-deep);
-    background: var(--sky-pale);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-  h1 {
-    font-size: clamp(30px, 4.5vw, 42px);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    margin: 0 0 14px;
-  }
-  .lede {
-    font-size: 18px;
-    color: var(--body);
-    margin: 0 0 36px;
-  }
-  .card {
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 28px;
-    margin-bottom: 22px;
-  }
-  .card h2 {
-    font-size: 20px;
-    margin: 0 0 14px;
-    color: var(--ink);
-  }
-  .policy-list {
-    margin: 0;
-    padding-left: 20px;
-    display: grid;
-    gap: 12px;
-    color: var(--body);
-  }
+  nav a:hover { color: var(--accent); }
+  .lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; padding: 2px; background: var(--bg-subtle); }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-family: monospace; font-size: 11.5px; font-weight: 600; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+  .lang-btn[aria-pressed="true"] { background: #FFF; color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+  main { padding: 52px 0 64px; }
+  h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.025em; margin: 0 0 12px; }
+  .lede { font-size: 17.5px; color: var(--body); margin: 0 0 32px; }
+  .card { background: var(--bg-subtle); border: 1px solid var(--line); border-radius: 16px; padding: 26px; margin-bottom: 20px; }
+  .card h2 { font-size: 19px; margin: 0 0 14px; }
+  .policy-list { margin: 0; padding-left: 20px; display: grid; gap: 12px; color: var(--body); }
   .policy-list strong { color: var(--ink); }
-  code {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 14px;
-  }
-  .meta-box {
-    margin-top: 28px;
-    padding: 20px 24px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 14.5px;
-    color: var(--body);
-  }
-  .meta-box a { color: var(--sky-deep); font-weight: 700; text-decoration: none; }
-  .meta-box a:hover { text-decoration: underline; }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 36px 0 48px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-  }
+  code { background: #FFF; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 44px; font-size: 13.5px; color: var(--muted); }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-  .footer-links a { color: var(--body); text-decoration: none; font-weight: 600; }
-  .footer-links a:hover { color: var(--sky-deep); }
+  .footer-links a { color: var(--body); text-decoration: none; font-weight: 500; }
 </style>
 </head>
 <body>
   <header>
     <div class="wrap header-inner">
       <a class="brand" href="./">
-        <img src="./favicon.png" alt="productivu" width="30" height="30" />
+        <img src="./assets/anymemo.png" alt="AnyMemo" width="30" height="30" />
         <span>AnyMemo</span>
       </a>
-      <nav aria-label="Primary">
-        <a href="./">AnyMemo 홈</a>
-        <a href="./#download">다운로드</a>
-        <a class="hub-pill" href="https://corp-productivu.github.io/">&larr; productivu 브랜드 허브</a>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="Primary">
+          <a href="./"><span data-i18n-ko>&larr; 다운로드 페이지</span><span data-i18n-en>&larr; Release Page</span></a>
+          <a href="https://corp-productivu.github.io/">productivu &nearr;</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true">KR</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <span class="eyebrow">PRIVACY POLICY &middot; 개인정보 처리방침</span>
-    <h1>AnyMemo Privacy</h1>
-    <p class="lede">AnyMemo is built to leave nothing behind — on your screen or anywhere else.<br />AnyMemo는 화면 위에도, 외부 서버에도 그 어떤 흔적이나 데이터를 남기지 않도록 설계되었습니다.</p>
+    <h1><span data-i18n-ko>AnyMemo 개인정보 처리방침</span><span data-i18n-en>AnyMemo Privacy Policy</span></h1>
+    <p class="lede">
+      <span data-i18n-ko>AnyMemo는 화면 위에도, 디스크나 외부 서버에도 어떤 데이터도 남기지 않도록 만들어졌습니다.</span>
+      <span data-i18n-en>AnyMemo is engineered to leave nothing behind — neither on your screen nor on any server.</span>
+    </p>
 
-    <section class="card" aria-labelledby="en-heading">
-      <h2 id="en-heading">English Summary</h2>
+    <section class="card" data-i18n-ko>
+      <h2>데이터 처리 원칙</h2>
       <ul class="policy-list">
-        <li><strong>No data collection.</strong> AnyMemo has no analytics, no telemetry, no accounts, and makes no network connections. Nothing you draw or type is transmitted.</li>
-        <li><strong>No storage.</strong> Laser trails fade on their own. Pen strokes and notes live only in memory while the overlay is active and are gone when you clear them or quit. AnyMemo writes no documents and keeps no history.</li>
-        <li><strong>No special permissions.</strong> AnyMemo requests no Accessibility, Input Monitoring, Microphone, or Automation access. The global hotkey uses the Carbon <code>RegisterEventHotKey</code> API and the overlay only draws its own transparent windows — it never reads other apps&rsquo; content or your input.</li>
+        <li><strong>데이터 수집 및 외부 전송 0건:</strong> 분석 SDK, 텔레메트리, 회원가입 계정이 없으며 앱 실행 중 어떠한 외부 네트워크 요청도 보내지 않습니다.</li>
+        <li><strong>디스크 저장 없음:</strong> 레이저 궤적은 자동으로 사라지며, 펜 선과 스티키 메모는 오버레이가 활성화된 동안 메모리에만 존재하다가 지우거나 종료하면 즉시 소멸합니다.</li>
+        <li><strong>시스템 민감 권한 무요구:</strong> 접근성(Accessibility), 입력 모니터링, 화면 기록, 마이크 권한을 요청하지 않습니다. 글로벌 단축키는 macOS 표준 <code>RegisterEventHotKey</code> API만 사용하며 다른 앱의 내용을 읽지 않습니다.</li>
       </ul>
     </section>
 
-    <section class="card" aria-labelledby="ko-heading">
-      <h2 id="ko-heading">한국어 안내</h2>
+    <section class="card" data-i18n-en>
+      <h2>How AnyMemo Handles Data</h2>
       <ul class="policy-list">
-        <li><strong>개인정보 및 사용 데이터 수집 없음:</strong> AnyMemo는 분석 도구, 텔레메트리, 회원가입 계정이 없으며 외부 네트워크 연결을 수행하지 않습니다. 화면 위에 그리는 선이나 입력하는 메모는 외부로 전송되지 않습니다.</li>
-        <li><strong>디스크 저장 없음:</strong> 레이저 포인터 궤적은 스스로 사라지며, 펜 필기와 스티키 메모는 오버레이가 켜져 있는 동안 메모리에만 머물다 지우거나 앱을 종료하면 즉시 소멸합니다.</li>
-        <li><strong>민감한 시스템 권한 무요구:</strong> 접근성(Accessibility), 입력 모니터링, 화면 기록, 마이크 권한을 일절 요청하지 않습니다. 글로벌 단축키는 macOS 표준 <code>RegisterEventHotKey</code> API만 사용하며 다른 앱의 화면이나 키 입력을 읽지 않습니다.</li>
+        <li><strong>Zero data collection:</strong> AnyMemo contains no analytics SDKs, no telemetry, no user accounts, and makes zero network connections. Nothing you draw or type leaves your Mac.</li>
+        <li><strong>Zero disk storage:</strong> Laser trails fade automatically. Pen strokes and sticky notes exist strictly in RAM while the overlay is active and vanish when cleared or quit.</li>
+        <li><strong>Zero macOS privacy permissions:</strong> AnyMemo never asks for Accessibility, Input Monitoring, Screen Recording, or Microphone access. Global hotkeys use Carbon <code>RegisterEventHotKey</code>, drawing only onto AnyMemo's own transparent window.</li>
       </ul>
     </section>
 
-    <div class="meta-box">
-      <span>Distributed as an Apple Developer ID&ndash;signed, notarized macOS build.</span>
-      <span>문의 / Questions: <a href="mailto:productivu@gmail.com">productivu@gmail.com</a></span>
-    </div>
+    <p style="font-size:14.5px;color:var(--muted);">
+      <span data-i18n-ko>문의처: <a href="mailto:productivu@gmail.com" style="color:var(--accent);">productivu@gmail.com</a></span>
+      <span data-i18n-en>Questions: <a href="mailto:productivu@gmail.com" style="color:var(--accent);">productivu@gmail.com</a></span>
+    </p>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
-      <span>&copy; <a href="https://corp-productivu.github.io/" style="color:inherit;font-weight:700;text-decoration:none;">productivu</a> &middot; made with care</span>
+      <span>&copy; <a href="https://corp-productivu.github.io/" style="color:inherit;font-weight:700;text-decoration:none;">productivu</a></span>
       <div class="footer-links">
-        <a href="https://corp-productivu.github.io/">productivu 메인 허브</a>
-        <a href="https://corp-productivu.github.io/anymemo/">AnyMemo 제품 소개</a>
-        <a href="./">AnyMemo 릴리스</a>
+        <a href="https://corp-productivu.github.io/"><span data-i18n-ko>productivu 공방 홈</span><span data-i18n-en>productivu Studio</span></a>
+        <a href="./">AnyMemo</a>
         <a href="mailto:productivu@gmail.com">productivu@gmail.com</a>
       </div>
     </div>
   </footer>
+
+  <script>
+  (function(){
+    function sync(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      if (window.__TITLES__ && window.__TITLES__[lang]) document.title = window.__TITLES__[lang];
+      document.querySelectorAll("[data-set-lang]").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+      });
+    }
+    sync(document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ko");
+    document.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-set-lang]") : null;
+      if (!b) return;
+      var next = b.getAttribute("data-set-lang") === "en" ? "en" : "ko";
+      try { localStorage.setItem("productivu_lang", next); } catch (_) {}
+      try { var u = new URL(window.location.href); u.searchParams.set("lang", next); history.replaceState({}, "", u.toString()); } catch (_) {}
+      sync(next);
+    });
+  })();
+  </script>
 </body>
 </html>
